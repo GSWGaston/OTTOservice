@@ -124,7 +124,8 @@ small { color: var(--muted); font-size: var(--fs-sm); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::after { transform: translateY(-6px) rotate(-45deg); }
 
-.btn-header { order: 2; padding: .5em .9em; }
+.btn-header { order: 2; width: 44px; height: 44px; padding: 0; }
+.btn-header .icon { width: 24px; height: 24px; }
 
 .nav a {
   display: block; padding: 14px 0; color: var(--white); text-decoration: none;
@@ -144,7 +145,6 @@ html:not(.js) .header-inner { flex-wrap: wrap; height: auto; }
 html:not(.js) .site-header { position: static; height: auto; }
 
 @media (max-width: 380px) {
-  .btn-header span { display: none; }
   .logo-text { font-size: 1.35rem; }
 }
 
