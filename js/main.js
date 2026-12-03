@@ -194,3 +194,60 @@ form.addEventListener('submit', async (e) => {
     button.textContent = 'Enviar pedido';
   }
 });
+
+/* ---------- Avaliações ao vivo do Google (função api/google-reviews.js na Vercel) ----------
+   Sem a função configurada (ou em localhost), fica o conteúdo fixo do HTML. */
+const MIN_STARS = 4;   // só mostra avaliações com esta nota ou mais
+const MAX_REVIEWS = 4;
+
+function starsHTML(n) {
+  const on = '<svg aria-hidden="true"><use href="#i-star"/></svg>';
+  const off = '<svg class="star-off" aria-hidden="true"><use href="#i-star"/></svg>';
+  return on.repeat(n) + off.repeat(5 - n);
+}
+
+function applyGoogle(data) {
+  if (!data) return;
+  if (data.rating) {
+    const r = data.rating.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    $$('[data-rating]').forEach((el) => { el.textContent = r; });
+  }
+  if (data.count) $$('[data-review-count]').forEach((el) => { el.textContent = data.count.toLocaleString('pt-BR'); });
+  if (data.rating && data.count) $$('.stats [data-placeholder], .rating-summary').forEach((el) => el.removeAttribute('data-placeholder'));
+  if (data.mapsUrl) $$('[data-link="googleReviewsUrl"]').forEach((el) => { el.href = data.mapsUrl; });
+  if (data.writeReviewUrl) $$('[data-link="googleWriteReviewUrl"]').forEach((el) => { el.href = data.writeReviewUrl; });
+
+  const list = (data.reviews || []).filter((v) => v.rating >= MIN_STARS && v.text.trim()).slice(0, MAX_REVIEWS);
+  const grid = $('.reviews-grid');
+  if (!list.length || !grid) return;
+
+  grid.replaceChildren(...list.map((v) => {
+    const li = document.createElement('li');
+    li.className = 'review is-in';
+    li.innerHTML = `<span class="stars" role="img" aria-label="${v.rating} de 5 estrelas">${starsHTML(v.rating)}</span><p></p><footer><strong></strong><time></time></footer>`;
+    $('p', li).textContent = v.text; // textContent: texto do Google nunca vira HTML
+    const name = $('strong', li);
+    if (v.authorUrl) {
+      const a = document.createElement('a');
+      a.href = v.authorUrl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = v.author;
+      name.append(a);
+    } else name.textContent = v.author;
+    if (v.time) {
+      const t = $('time', li);
+      t.dateTime = v.time.slice(0, 10);
+      t.textContent = new Date(v.time).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }).replace(' de ', ' ');
+    }
+    return li;
+  }));
+  const note = document.createElement('p');
+  note.className = 'reviews-source';
+  note.textContent = 'Avaliações publicadas no Google';
+  grid.after(note);
+}
+
+if (!document.documentElement.classList.contains('is-dev')) {
+  fetch('/api/google-reviews')
+    .then((r) => (r.status === 200 ? r.json() : null))
+    .then(applyGoogle)
+    .catch(() => {}); // falhou: mantém o conteúdo fixo
+}

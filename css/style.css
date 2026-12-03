@@ -369,3 +369,8 @@ html:not(.js) .site-header { position: static; height: auto; }
   .form { padding: 22px 16px; }
   .rating-big { font-size: 2.5rem; }
 }
+
+/* Avaliações vindas do Google */
+.review footer a { color: var(--white); text-decoration: none; }
+.review footer a:hover { color: var(--yellow); text-decoration: underline; }
+.reviews-source { text-align: center; color: var(--muted); font-size: var(--fs-sm); margin: 16px 0 0; }

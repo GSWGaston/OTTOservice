@@ -60,3 +60,18 @@ Telefones, endereço, horário e e-mail estão escritos direto no `index.html` (
 - **Menu** vira horizontal a partir de 1024px; abaixo disso é hambúrguer (fecha com clique no link ou Esc).
 - **"Aberto agora"** compara o horário de Brasília com `CONFIG.hours`; não considera feriados.
 - **Coordenadas (geo)** ficaram fora do JSON-LD por não ter o valor exato. Se quiser, adicione `"geo": {"@type": "GeoCoordinates", "latitude": ..., "longitude": ...}`.
+
+## Avaliações automáticas do Google
+
+A função `api/google-reviews.js` (Vercel) busca na Google Places API a nota, o total e até 5 avaliações; a página mostra as de **4 e 5 estrelas** (até 4 cards). Resposta em cache por 24h.
+Sem configuração, ou em localhost, a página mostra o conteúdo fixo do HTML.
+
+Configurar (uma vez):
+
+1. [Google Cloud Console](https://console.cloud.google.com/): crie um projeto, ative **Places API (New)** e gere uma chave de API. Restrinja a chave a essa API.
+2. Pegue o Place ID da Otto Service no [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id).
+3. Vercel → *Settings → Environment Variables*: crie `GOOGLE_PLACES_KEY` e `GOOGLE_PLACE_ID` e faça um *Redeploy*.
+4. Teste em `https://SEU-DOMINIO/api/google-reviews` (deve retornar JSON).
+
+Ajustes no topo do bloco "Avaliações ao vivo" em `js/main.js`: `MIN_STARS` (nota mínima) e `MAX_REVIEWS`.
+As 2 avaliações do hero continuam fixas no HTML. O Google escolhe quais avaliações devolve ("mais relevantes").
