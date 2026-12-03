@@ -333,7 +333,9 @@ html:not(.js) .site-header { position: static; height: auto; }
   .nav ul { display: flex; gap: 28px; }
   .nav a { padding: 8px 0; font-size: 1.125rem; }
   .btn-header { order: 0; }
-  .services-grid, .reviews-grid { grid-template-columns: repeat(4, 1fr); }
+  .services-grid { grid-template-columns: repeat(4, 1fr); }
+  .review { padding: 28px; }
+  .review p { font-size: 1.0625rem; }
   .contact-grid { grid-template-columns: 1.1fr 1fr; gap: 56px; }
   .about-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
 }
