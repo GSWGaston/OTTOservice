@@ -236,29 +236,6 @@ html:not(.js) .site-header { position: static; height: auto; }
 .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); margin-bottom: 16px; background: var(--graphite); }
 .map iframe { width: 100%; height: 320px; border: 0; }
 
-.form {
-  background: var(--graphite); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
-  align-self: start;
-}
-.form h3 { font-size: var(--fs-lg); }
-.form-hint { color: var(--muted); font-size: var(--fs-sm); }
-.field { margin-bottom: 16px; }
-.field label { display: block; font-weight: 600; margin-bottom: 6px; }
-.field input, .field select, .field textarea {
-  width: 100%; min-height: 44px; padding: 10px 12px;
-  font: inherit; color: var(--white); background: var(--black);
-  border: 1px solid #5A5D66; border-radius: 8px;
-}
-.field textarea { resize: vertical; }
-.field ::placeholder { color: #8C9099; }
-.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-offset: 0; border-color: var(--yellow); }
-.field [aria-invalid="true"] { border-color: var(--error); }
-.field-error { color: var(--error); font-size: var(--fs-sm); margin: 6px 0 0; }
-.field-error:empty { display: none; }
-.form-status { margin: 16px 0 0; padding: 12px 14px; border-radius: 8px; font-weight: 600; }
-.form-status.is-ok { background: rgba(74, 222, 128, .12); color: var(--ok); }
-.form-status.is-error { background: rgba(255, 138, 128, .12); color: var(--error); }
-.form button[disabled] { opacity: .6; cursor: progress; }
 
 /* ---------- Sobre ---------- */
 .about-grid { display: grid; gap: 32px; align-items: center; }
@@ -366,7 +343,6 @@ html:not(.js) .site-header { position: static; height: auto; }
 
   .map iframe { height: 260px; }
   .contact-info > .btn, .center-actions .btn { width: 100%; }
-  .form { padding: 22px 16px; }
   .rating-big { font-size: 2.5rem; }
 }
 
@@ -374,3 +350,28 @@ html:not(.js) .site-header { position: static; height: auto; }
 .review footer a { color: var(--white); text-decoration: none; }
 .review footer a:hover { color: var(--yellow); text-decoration: underline; }
 .reviews-source { text-align: center; color: var(--muted); font-size: var(--fs-sm); margin: 16px 0 0; }
+
+/* Linha de confiança (hero) */
+.trust { position: relative; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: -16px 0 28px; font-size: .9375rem; font-weight: 600; color: #E4E5E8; }
+.trust li { display: flex; align-items: center; gap: 6px; }
+.trust .icon { color: var(--yellow); width: 18px; height: 18px; }
+
+/* Mapa na coluna da direita do contato */
+.contact-info > .btn-primary { margin-top: 4px; }
+.contact-map .map iframe { height: 320px; }
+@media (min-width: 1024px) { .contact-map .map iframe { height: 420px; } }
+
+/* Dúvidas frequentes */
+.faq-wrap { max-width: 860px; }
+.faq { display: grid; gap: 12px; }
+.faq details { position: relative; background: var(--graphite); border: 1px solid var(--line); border-radius: var(--radius); }
+.faq details[open] { border-color: var(--yellow); }
+.faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  min-height: 56px; padding: 14px 18px; cursor: pointer; list-style: none;
+  font: 700 1.25rem/1.2 var(--font-head); text-transform: uppercase; letter-spacing: .02em;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; color: var(--yellow); font-size: 1.75rem; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 0; padding: 0 18px 18px; color: #D2D4D8; }

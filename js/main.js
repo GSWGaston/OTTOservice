@@ -5,10 +5,6 @@
    marcados com comentários TODO.
    ========================================================== */
 
-// Endpoint do formulário (Formspree: crie um form em formspree.io e cole a URL aqui).
-// Enquanto tiver "SEU_ID", o formulário avisa que não está configurado e NÃO envia.
-const FORM_ENDPOINT = 'https://formspree.io/f/SEU_ID';
-
 // Link "Deixar uma avaliação" (Google Perfil da Empresa > "Pedir avaliações").
 // Enquanto tiver "SEU_", o botão usa a busca do Google Maps como fallback.
 const GOOGLE_WRITE_REVIEW_URL = 'https://g.page/r/SEU_CODIGO/review';
@@ -24,8 +20,8 @@ const CONFIG = {
 
   googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Otto+Service+Av.+Otto+Niemeyer+2068+Porto+Alegre',
   googleWriteReviewUrl: GOOGLE_WRITE_REVIEW_URL,
-  instagramUrl: 'https://www.instagram.com/SEU_PERFIL', // TODO
-  facebookUrl: 'https://www.facebook.com/SUA_PAGINA',   // TODO
+  instagramUrl: 'https://www.instagram.com/ottoservice2068/',
+  facebookUrl: 'https://www.facebook.com/share/1Co1Ls3T2d/',
 
   // Horário de funcionamento (0 = domingo ... 6 = sábado), horário de Brasília
   hours: {
@@ -129,72 +125,6 @@ if ('IntersectionObserver' in window) {
   $$('.reveal').forEach((el) => el.classList.add('is-in'));
 }
 
-/* ---------- Formulário ---------- */
-const form = $('#form-contato');
-const formStatus = $('.form-status', form);
-
-const rules = {
-  nome: (v) => (v.trim().length >= 2 ? '' : 'Informe seu nome.'),
-  telefone: (v) => {
-    const d = v.replace(/\D/g, '');
-    return d.length >= 10 && d.length <= 13 ? '' : 'Informe um telefone com DDD, ex.: (51) 99999-9999.';
-  },
-  servico: (v) => (v ? '' : 'Escolha um serviço.'),
-  mensagem: (v) => (v.trim().length >= 5 ? '' : 'Conte um pouco sobre o que o carro precisa.'),
-  email: (v) => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'E-mail inválido. Deixe em branco se preferir.'),
-};
-
-function validateField(field) {
-  const msg = rules[field.name](field.value);
-  field.setAttribute('aria-invalid', msg ? 'true' : 'false');
-  $(`#e-${field.name}`).textContent = msg;
-  return !msg;
-}
-
-function showStatus(type, text) {
-  formStatus.className = `form-status is-${type}`;
-  formStatus.textContent = text;
-  formStatus.hidden = false;
-}
-
-Object.keys(rules).forEach((name) => {
-  const field = form.elements[name];
-  field.addEventListener('blur', () => { if (field.value) validateField(field); });
-  field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
-});
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const fields = Object.keys(rules).map((n) => form.elements[n]);
-  const invalid = fields.filter((f) => !validateField(f));
-  if (invalid.length) {
-    invalid[0].focus();
-    showStatus('error', 'Confira os campos destacados.');
-    return;
-  }
-
-  if (isPlaceholder(FORM_ENDPOINT)) {
-    showStatus('error', 'O formulário ainda não está configurado e sua mensagem não foi enviada. Fale com a gente pelo WhatsApp (51) 98062-0795 ou pelo telefone (51) 3249-5911.');
-    return;
-  }
-
-  const button = $('button[type="submit"]', form);
-  button.disabled = true;
-  button.textContent = 'Enviando…';
-  try {
-    const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error(res.status);
-    form.reset();
-    fields.forEach((f) => f.removeAttribute('aria-invalid'));
-    showStatus('ok', 'Pedido enviado! Vamos responder em breve, em horário comercial.');
-  } catch {
-    showStatus('error', 'Não foi possível enviar agora. Tente de novo ou chame no WhatsApp (51) 98062-0795.');
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Enviar pedido';
-  }
-});
-
 /* ---------- Avaliações ao vivo do Google (função api/google-reviews.js na Vercel) ----------
    Sem a função configurada (ou em localhost), fica o conteúdo fixo do HTML. */
 const MIN_STARS = 4;   // só mostra avaliações com esta nota ou mais
@@ -251,3 +181,23 @@ if (!document.documentElement.classList.contains('is-dev')) {
     .then(applyGoogle)
     .catch(() => {}); // falhou: mantém o conteúdo fixo
 }
+
+/* ---------- Vercel Web Analytics ----------
+   Ative em Vercel > projeto > Analytics. Visitas funcionam no plano gratuito;
+   os eventos de clique (WhatsApp / Ligar) só aparecem nos planos pagos. */
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+if (!document.documentElement.classList.contains('is-dev')) {
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = '/_vercel/insights/script.js';
+  document.head.append(s);
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="https://wa.me"], a[href^="tel:"]');
+  if (!a) return;
+  const local = a.classList.contains('wa-float') ? 'flutuante'
+    : (a.closest('section[id]') || {}).id || a.closest('header, footer')?.tagName.toLowerCase() || 'outro';
+  const data = { local };
+  if (a.dataset.wa) data.servico = a.dataset.wa;
+  window.va('event', { name: a.href.startsWith('tel:') ? 'Ligar' : 'WhatsApp', data });
+});
