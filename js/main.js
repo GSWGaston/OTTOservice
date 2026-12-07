@@ -201,3 +201,45 @@ document.addEventListener('click', (e) => {
   if (a.dataset.wa) data.servico = a.dataset.wa;
   window.va('event', { name: a.href.startsWith('tel:') ? 'Ligar' : 'WhatsApp', data });
 });
+
+/* ---------- Animações leves ---------- */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Dúvidas frequentes: abre/fecha deslizando a altura (sem JS ou com menos movimento, abre direto)
+$$('.faq details').forEach((d) => {
+  const summary = $('summary', d);
+  const answer = $('p', d);
+  summary.addEventListener('click', (e) => {
+    if (reduceMotion.matches || !d.animate) return;
+    e.preventDefault();
+    if (d.dataset.animating) return;
+    d.dataset.animating = '1';
+    const closedH = summary.offsetHeight + (d.offsetHeight - d.clientHeight);
+    const opening = !d.open;
+    d.style.overflow = 'hidden';
+    let anim;
+    if (opening) {
+      d.open = true;
+      anim = d.animate({ height: [`${closedH}px`, `${d.offsetHeight}px`] }, { duration: 280, easing: 'ease-out' });
+      answer.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 280, easing: 'ease-out' });
+    } else {
+      d.classList.add('is-closing');
+      anim = d.animate({ height: [`${d.offsetHeight}px`, `${closedH}px`] }, { duration: 220, easing: 'ease-in' });
+      answer.animate({ opacity: [1, 0] }, { duration: 180, fill: 'forwards' });
+    }
+    const done = () => {
+      if (!opening) d.open = false;
+      d.classList.remove('is-closing');
+      d.style.overflow = '';
+      delete d.dataset.animating;
+      answer.getAnimations().forEach((a) => a.cancel());
+    };
+    anim.finished.catch(() => {}).then(done); // também libera se a animação for cancelada
+  });
+});
+
+// Cards entram em sequência (até 4 por linha)
+$$('.services-grid > .reveal, .reviews-grid > .reveal').forEach((el) => {
+  const i = [...el.parentNode.children].indexOf(el) % 4;
+  el.style.setProperty('--d', `${i * 0.08}s`);
+});

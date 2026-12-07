@@ -375,3 +375,36 @@ html:not(.js) .site-header { position: static; height: auto; }
 .faq summary::after { content: "+"; flex: none; color: var(--yellow); font-size: 1.75rem; line-height: 1; }
 .faq details[open] summary::after { content: "−"; }
 .faq details p { margin: 0; padding: 0 18px 18px; color: #D2D4D8; }
+
+/* ==========================================================
+   Animações leves (todas desligadas por prefers-reduced-motion)
+   ========================================================== */
+/* Botões: sobem um pouco no hover */
+.btn { transition: background-color .2s, color .2s, border-color .2s, translate .15s ease, box-shadow .2s; }
+.btn:hover { translate: 0 -2px; }
+.btn-primary:hover { box-shadow: 0 6px 18px rgba(255, 212, 0, .25); }
+.btn:active { translate: 0 0; box-shadow: none; }
+
+/* Entrada ao rolar, com atraso em sequência (--d definido no main.js) */
+.js .reveal { transition: opacity .5s ease var(--d, 0s), transform .5s ease var(--d, 0s); }
+.js .card.reveal { transition: opacity .5s ease var(--d, 0s), transform .5s ease var(--d, 0s), translate .25s ease, border-color .2s; }
+
+/* Cards de serviço: sobem e o ícone cresce */
+.card:hover { translate: 0 -4px; }
+.card-icon { transition: scale .25s ease; }
+.card:hover .card-icon { scale: 1.12; }
+
+/* Hero: conteúdo entra em fade ao carregar (o título fica parado para não atrasar o carregamento) */
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero-lead, .hero-actions, .trust, .hero-reviews { animation: fade-up .6s ease both; }
+.hero-lead { animation-delay: .1s; }
+.hero-actions { animation-delay: .2s; }
+.trust { animation-delay: .3s; }
+.hero-reviews { animation-delay: .4s; }
+
+/* Dúvidas: "+" gira até virar "×" */
+.faq details { transition: border-color .25s; }
+.faq summary::after { transition: rotate .28s ease; }
+.faq details[open] summary::after { content: "+"; rotate: 45deg; }
+.faq details.is-closing summary::after { rotate: 0deg; }
+.faq summary:hover { color: var(--yellow); }
