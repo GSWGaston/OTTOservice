@@ -6,6 +6,9 @@ HTML, CSS e JavaScript puros. Sem framework, sem build.
 index.html      conteúdo da página (textos, serviços, avaliações, contato)
 css/style.css   visual (cores e fontes nas variáveis do topo)
 js/main.js      configuração editável (objeto CONFIG no topo) + comportamento
+js/cameraPoses.js  câmera de cada serviço na seção 3D (é aqui que se ajusta o enquadramento)
+js/car3d.js, js/carViewer.js, js/carModel.js  seção "Escolha o serviço" com o carro 3D (Three.js)
+refs/NOTAS.md   notas das fotos usadas como referência para o carro 3D
 assets/         logo, fotos, og.jpg, favicon
 robots.txt, sitemap.xml
 ```
@@ -61,6 +64,19 @@ Telefones, endereço, horário e e-mail estão escritos direto no `index.html` (
 - **Menu** vira horizontal a partir de 1024px; abaixo disso é hambúrguer (fecha com clique no link ou Esc).
 - **"Aberto agora"** compara o horário de Brasília com `CONFIG.hours`; não considera feriados.
 - **Coordenadas (geo)** ficaram fora do JSON-LD por não ter o valor exato. Se quiser, adicione `"geo": {"@type": "GeoCoordinates", "latitude": ..., "longitude": ...}`.
+
+## Seção 3D "Escolha o serviço"
+
+Fica logo depois de Serviços (`#servicos-3d`). A lista de serviços é HTML puro (`<button data-pose>` + um card por serviço com botão de WhatsApp); o carro 3D é um extra por cima dela.
+
+- **Ajustar a câmera de um serviço:** `js/cameraPoses.js` → `poses`. Cada pose tem `position` (onde a câmera fica), `target` (para onde olha) e `fov`. `hood: true` abre o capô. No mesmo arquivo: duração da transição, giro automático, folga do arraste e abertura do capô.
+  Eixos: x = frente do carro, y = cima, z = lado esquerdo; a roda dianteira esquerda fica em (1.25, 0.30, 0.73).
+- **Adicionar um serviço:** um `<li><button class="car3d-btn" data-pose="NOME">` na lista, um `<article class="car3d-card" data-panel="NOME" hidden>` nos cards e a pose `NOME` em `cameraPoses.js`.
+- **Usar um modelo 3D de verdade (.glb):** coloque em `models/car.glb` e troque `model: null` por `model: '/models/car.glb'` em `cameraPoses.js`. Ele é redimensionado para ~4,3 m e centralizado; se não estiver de frente para +x, ajuste `modelRotationY`. Se o .glb tiver um objeto chamado `Hood`, ele abre nas poses com `hood: true`.
+- **Desempenho:** o Three.js (CDN jsDelivr, via importmap) só é baixado quando a seção chega perto da tela; fora da tela a renderização pausa. Pixel ratio limitado a 2.
+- **Sem WebGL** (ou se o CDN falhar): fica a imagem `assets/car3d-fallback.jpg` (gerada a partir do próprio modelo) e a lista continua funcionando.
+- **Movimento reduzido** (configuração do sistema): trocas instantâneas e sem giro automático.
+- O carro é procedural, baseado nas fotos de um Corolla sedã (ver `refs/NOTAS.md`), sem logotipo de marca. As fotos ficam só na máquina local (fora do git, porque são de uma revenda).
 
 ## Avaliações automáticas do Google
 

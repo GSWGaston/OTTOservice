@@ -31,7 +31,14 @@
   <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js')</script>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/car3d.js"></script>
 
   <!-- Dados estruturados. Se mudar telefone/endereço/horário, atualize aqui também. -->
   <script type="application/ld+json">
@@ -234,6 +241,86 @@
             <a class="card-link" data-wa="Escapamento" href="https://wa.me/5551980620795" rel="noopener" target="_blank">Pedir orçamento deste serviço<span class="sr-only">: Escapamento</span> →</a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- 4b. SERVIÇOS EM 3D
+         Carro 3D: js/car3d.js (carrega só quando a seção aparece). Câmera de cada serviço: js/cameraPoses.js.
+         O data-pose de cada botão precisa existir em cameraPoses.js; o data-panel do card correspondente também.
+         Sem WebGL, fica a imagem estática e a lista continua funcionando. -->
+    <section class="section car3d" id="servicos-3d" aria-labelledby="car3d-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Veja no carro</p>
+          <h2 id="car3d-title">Escolha o serviço</h2>
+          <p class="section-lead">Toque em um serviço para ver onde ele fica no carro e peça o orçamento direto pelo WhatsApp.</p>
+        </div>
+        <div class="car3d-grid">
+          <div class="car3d-stage">
+            <img class="car3d-fallback" src="assets/car3d-fallback.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Sedã branco visto de frente e de lado">
+            <button class="car3d-reset" type="button" data-pose="geral" hidden>← Visão geral</button>
+            <p class="car3d-hint" aria-hidden="true">Arraste para girar</p>
+          </div>
+          <div class="car3d-side">
+            <ul class="car3d-list" aria-label="Serviços">
+              <li><button class="car3d-btn" type="button" data-pose="suspensao" aria-pressed="false" aria-controls="car3d-panels">Suspensão</button></li>
+              <li><button class="car3d-btn" type="button" data-pose="ar-condicionado" aria-pressed="false" aria-controls="car3d-panels">Ar-condicionado</button></li>
+              <li><button class="car3d-btn" type="button" data-pose="freios" aria-pressed="false" aria-controls="car3d-panels">Freios</button></li>
+              <li><button class="car3d-btn" type="button" data-pose="oleo" aria-pressed="false" aria-controls="car3d-panels">Troca de óleo e filtros</button></li>
+              <li><button class="car3d-btn" type="button" data-pose="diagnostico" aria-pressed="false" aria-controls="car3d-panels">Diagnóstico e revisão</button></li>
+              <li><button class="car3d-btn" type="button" data-pose="alinhamento" aria-pressed="false" aria-controls="car3d-panels">Alinhamento e balanceamento</button></li>
+              <li><button class="car3d-btn" type="button" data-pose="injecao" aria-pressed="false" aria-controls="car3d-panels">Injeção eletrônica</button></li>
+              <li><button class="car3d-btn" type="button" data-pose="escapamento" aria-pressed="false" aria-controls="car3d-panels">Escapamento</button></li>
+            </ul>
+            <div class="car3d-panels" id="car3d-panels" aria-live="polite">
+              <article class="car3d-card" data-panel="geral">
+                <h3>Seu carro inteiro em boas mãos</h3>
+                <p>Escolha um serviço na lista para ver onde ele fica no carro. Se não souber o que é, a gente faz o diagnóstico.</p>
+                <a class="btn btn-primary" data-wa href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp</a>
+              </article>
+              <article class="car3d-card" data-panel="suspensao" hidden>
+                <h3>Suspensão</h3>
+                <p>Amortecedores, molas, buchas e pivôs para um carro firme e seguro.</p>
+                <a class="btn btn-primary" data-wa="Suspensão" href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de suspensão</a>
+              </article>
+              <article class="car3d-card" data-panel="ar-condicionado" hidden>
+                <h3>Ar-condicionado</h3>
+                <p>Recarga de gás, higienização e conserto do sistema de climatização.</p>
+                <a class="btn btn-primary" data-wa="Ar-condicionado" href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de ar-condicionado</a>
+              </article>
+              <article class="car3d-card" data-panel="freios" hidden>
+                <h3>Freios</h3>
+                <p>Pastilhas, discos, fluido e revisão completa do sistema de freio.</p>
+                <a class="btn btn-primary" data-wa="Freios" href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de freios</a>
+              </article>
+              <article class="car3d-card" data-panel="oleo" hidden>
+                <h3>Troca de óleo e filtros</h3>
+                <p>Óleo certo para o seu motor e troca de filtros de óleo, ar e combustível.</p>
+                <a class="btn btn-primary" data-wa="Troca de óleo e filtros" href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de troca de óleo</a>
+              </article>
+              <article class="car3d-card" data-panel="diagnostico" hidden>
+                <h3>Diagnóstico e revisão</h3>
+                <p>Check-up completo e revisão preventiva antes de viajar ou vender.</p>
+                <a class="btn btn-primary" data-wa="Diagnóstico e revisão" href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de revisão</a>
+              </article>
+              <article class="car3d-card" data-panel="alinhamento" hidden>
+                <h3>Alinhamento e balanceamento</h3>
+                <p>Direção estável, pneus durando mais e fim da vibração no volante.</p>
+                <a class="btn btn-primary" data-wa="Alinhamento e balanceamento" href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de alinhamento</a>
+              </article>
+              <article class="car3d-card" data-panel="injecao" hidden>
+                <h3>Injeção eletrônica</h3>
+                <p>Leitura de falhas, limpeza de bicos e ajuste para o motor rodar redondo.</p>
+                <a class="btn btn-primary" data-wa="Injeção eletrônica" href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de injeção</a>
+              </article>
+              <article class="car3d-card" data-panel="escapamento" hidden>
+                <h3>Escapamento</h3>
+                <p>Silenciosos, catalisador e reparos para acabar com ruído e vazamento.</p>
+                <a class="btn btn-primary" data-wa="Escapamento" href="https://wa.me/5551980620795" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Orçamento de escapamento</a>
+              </article>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
