@@ -76,7 +76,7 @@ Fica logo depois de Serviços (`#servicos-3d`). A lista de serviços é HTML pur
 - **Desempenho:** o Three.js (CDN jsDelivr, via importmap) só é baixado quando a seção chega perto da tela; fora da tela a renderização pausa. Pixel ratio limitado a 2.
 - **Sem WebGL** (ou se o CDN falhar): fica a imagem `assets/car3d-fallback.jpg` (gerada a partir do próprio modelo) e a lista continua funcionando.
 - **Movimento reduzido** (configuração do sistema): trocas instantâneas e sem giro automático.
-- O carro é procedural, baseado nas fotos de um Corolla sedã (ver `refs/NOTAS.md`), sem logotipo de marca. As fotos ficam só na máquina local (fora do git, porque são de uma revenda).
+- O carro exibido é o modelo `models/car.glb` (Volvo 240, do Sketchfab). Sem ele, cai no carro procedural baseado nas fotos de um Corolla sedã (ver `refs/NOTAS.md`). As fotos ficam só na máquina local (fora do git, porque são de uma revenda).
 
 ## Avaliações automáticas do Google
 

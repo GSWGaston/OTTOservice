@@ -6,8 +6,8 @@
 export default {
   // Modelo .glb opcional: coloque o arquivo em models/car.glb e troque null por '/models/car.glb'.
   // Com null o site nem procura o arquivo (evita um erro 404 no console). Sem o arquivo, usa o carro procedural.
-  model: null,
-  modelRotationY: 0,         // gire o .glb (radianos) se ele não estiver com a frente para +x
+  model: '/models/car.glb',
+  modelRotationY: Math.PI / 2,         // gire o .glb (radianos) se ele não estiver com a frente para +x
   duration: 1.2,             // segundos de cada transição
   hoodAngle: 0.6,            // quanto o capô abre (radianos)
   autoRotateSpeed: 0.6,      // giro lento na visão geral, antes do primeiro clique
