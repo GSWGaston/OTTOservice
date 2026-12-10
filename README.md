@@ -70,13 +70,14 @@ Telefones, endereço, horário e e-mail estão escritos direto no `index.html` (
 Fica logo depois de Serviços (`#servicos-3d`). A lista de serviços é HTML puro (`<button data-pose>` + um card por serviço com botão de WhatsApp); o carro 3D é um extra por cima dela.
 
 - **Ajustar a câmera de um serviço:** `js/cameraPoses.js` → `poses`. Cada pose tem `position` (onde a câmera fica), `target` (para onde olha) e `fov`. `hood: true` abre o capô. No mesmo arquivo: duração da transição, giro automático, folga do arraste e abertura do capô.
-  Eixos: x = frente do carro, y = cima, z = lado esquerdo; a roda dianteira esquerda fica em (1.25, 0.30, 0.73).
+  Eixos: x = frente do carro, y = cima, z = lado direito (o motorista fica em z negativo); as rodas ficam em x = 1.30 e -1.055, y = 0.28, z = ±0.64.
 - **Adicionar um serviço:** um `<li><button class="car3d-btn" data-pose="NOME">` na lista, um `<article class="car3d-card" data-panel="NOME" hidden>` nos cards e a pose `NOME` em `cameraPoses.js`.
 - **Usar um modelo 3D de verdade (.glb):** coloque em `models/car.glb` e troque `model: null` por `model: '/models/car.glb'` em `cameraPoses.js`. Ele é redimensionado para ~4,3 m e centralizado; se não estiver de frente para +x, ajuste `modelRotationY`. Se o .glb tiver um objeto chamado `Hood`, ele abre nas poses com `hood: true`.
 - **Desempenho:** o Three.js (CDN jsDelivr, via importmap) só é baixado quando a seção chega perto da tela; fora da tela a renderização pausa. Pixel ratio limitado a 2.
 - **Sem WebGL** (ou se o CDN falhar): fica a imagem `assets/car3d-fallback.jpg` (gerada a partir do próprio modelo) e a lista continua funcionando.
 - **Movimento reduzido** (configuração do sistema): trocas instantâneas e sem giro automático.
-- O carro exibido é o modelo `models/car.glb` (Volvo 240, do Sketchfab). Sem ele, cai no carro procedural baseado nas fotos de um Corolla sedã (ver `refs/NOTAS.md`). As fotos ficam só na máquina local (fora do git, porque são de uma revenda).
+- O carro é procedural (`js/carModel.js`), nas proporções de um Volvo 240 sedã azul-marinho, sem logotipo de marca.
+- **Ar-condicionado:** a porta do motorista abre e a câmera entra até o painel (saídas de ar e comando do A/C). A pose `ar-condicionado` em `cameraPoses.js` tem `door: true` e `via: 'porta'`: a câmera passa antes pela pose `porta` (de fora da porta aberta) e entra em linha reta; na saída faz o caminho inverso. O vão da porta é recortado com *clipping planes* (`BODY_CUT` e `CABIN_CUT` em `carModel.js`); o interior fica no grupo `Interior`. As fotos ficam só na máquina local (fora do git, porque são de uma revenda).
 
 ## Avaliações automáticas do Google
 
