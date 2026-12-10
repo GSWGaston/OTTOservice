@@ -261,10 +261,11 @@ function engineBay(m) {
     cyl(0.032, 0.035, m.yellow, 0.06, 0.175, 0.10),           // tampa do óleo
     cyl(0.012, 0.05, m.yellow, -0.16, 0.15, -0.12),           // vareta
     box(0.28, 0.12, 0.24, m.black, 0.06, 0.06, 0.44),         // caixa do filtro de ar
-    box(0.22, 0.16, 0.16, m.black, -0.30, 0.08, -0.46),       // bateria
-    cyl(0.016, 0.02, m.red, -0.36, 0.17, -0.42),              // polo +
-    cyl(0.016, 0.02, m.black, -0.24, 0.17, -0.42),            // polo -
-    cyl(0.055, 0.10, m.milky, 0.30, 0.05, -0.50),             // reservatório
+    // perto da dobradiça o capô aberto fica baixo: lá só cabem peças baixas
+    box(0.22, 0.16, 0.16, m.black, 0.24, 0.08, -0.46),        // bateria
+    cyl(0.016, 0.02, m.red, 0.18, 0.17, -0.42),               // polo +
+    cyl(0.016, 0.02, m.black, 0.30, 0.17, -0.42),             // polo -
+    cyl(0.055, 0.10, m.milky, -0.22, 0.05, -0.50),            // reservatório
     box(0.05, 0.04, 1.04, m.engine, 0.45, 0.02, 0));          // travessa do radiador
   g.visible = false;
   return g;
