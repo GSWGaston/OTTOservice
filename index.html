@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;700;800&family=Inter:wght@400;600&display=swap">
   <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -127,8 +127,9 @@
       <img class="hero-bg" src="assets/hero.jpg" alt="" width="680" height="331" fetchpriority="high">
       <div class="container hero-inner">
         <p class="eyebrow">Centro automotivo no Camaquã · desde <span data-founded>1985</span></p>
-        <h1 id="hero-title">Pare de adiar a revisão do seu carro.</h1>
+        <h1 id="hero-title"><span class="h1-light">Pare de adiar a revisão</span> do seu <span class="rotator" data-rotate="carro,freio,ar-condicionado,motor,escapamento">carro</span>.</h1>
         <p class="hero-lead">Mecânica especializada, diagnóstico honesto e orçamento antes de qualquer serviço. Você sabe o que vai ser feito e quanto vai custar.</p>
+        <div class="hatch" aria-hidden="true"></div>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" data-wa href="https://wa.me/5551980620795?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20na%20Otto%20Service." rel="noopener" target="_blank">
             <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento no WhatsApp
@@ -416,11 +417,11 @@
     </section>
 
     <!-- 7. SOBRE -->
-    <section class="section section-alt" id="sobre" aria-labelledby="sobre-title">
-      <div class="container about-grid">
-        <!-- Foto da fachada. Para trocar: substitua assets/oficina.webp -->
-        <img class="about-img reveal" src="assets/oficina.webp" alt="Fachada da Otto Service, centro automotivo com fachada amarela na Av. Otto Niemeyer" width="669" height="400" loading="lazy" decoding="async">
-        <div class="about-text reveal">
+    <section class="section band" id="sobre" aria-labelledby="sobre-title">
+      <!-- Foto da fachada em tela cheia. Para trocar: substitua assets/oficina.webp (ideal: 1600px+ de largura) -->
+      <img class="band-bg" src="assets/oficina.webp" alt="Fachada da Otto Service, centro automotivo com fachada amarela na Av. Otto Niemeyer" width="669" height="400" loading="lazy" decoding="async">
+      <div class="container">
+        <div class="about-text band-text reveal">
           <p class="eyebrow">Sobre a oficina</p>
           <h2 id="sobre-title">Tradição no Camaquã desde <span data-founded>1985</span></h2>
           <p>A Otto Service nasceu na Av. Otto Niemeyer e cresceu atendendo famílias da Zona Sul de Porto Alegre. São décadas de mecânica especializada, com equipe qualificada que explica o problema, mostra a peça e só faz o serviço depois da sua aprovação.</p>
@@ -431,6 +432,7 @@
             <li>Titanium</li>
             <li>Moura</li>
           </ul>
+          <div class="hatch" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -482,6 +484,17 @@
           <li><a data-link="facebookUrl" href="https://www.facebook.com/share/1Co1Ls3T2d/" rel="noopener" target="_blank">Facebook</a></li>
         </ul>
       </div>
+      <nav aria-label="Rodapé">
+        <h2 class="footer-title">Navegação</h2>
+        <ul class="footer-links">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#servicos-3d">Veja no carro</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
       <div>
         <h2 class="footer-title">Contato</h2>
         <p><a href="tel:+555132495911">(51) 3249-5911</a><br><a href="tel:+555132418711">(51) 3241-8711</a><br><a data-wa href="https://wa.me/5551980620795?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20na%20Otto%20Service." rel="noopener" target="_blank">WhatsApp (51) 98062-0795</a><br><a href="mailto:ottoservice@ottoservice.com.br">ottoservice@ottoservice.com.br</a></p>
@@ -492,6 +505,7 @@
         <p>Av. Otto Niemeyer, 2068<br>Camaquã, Porto Alegre, RS</p>
       </div>
     </div>
+    <div class="container"><div class="hatch" aria-hidden="true"></div></div>
     <div class="container footer-bottom">
       <p>© <span data-year>2026</span> Otto Service. Todos os direitos reservados.</p>
     </div>

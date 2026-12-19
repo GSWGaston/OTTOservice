@@ -243,3 +243,25 @@ $$('.services-grid > .reveal, .reviews-grid > .reveal').forEach((el) => {
   const i = [...el.parentNode.children].indexOf(el) % 4;
   el.style.setProperty('--d', `${i * 0.08}s`);
 });
+
+/* ---------- Hero: última palavra do título troca sozinha (efeito de digitação) ---------- */
+const rotator = $('.rotator');
+if (rotator && !reduceMotion.matches) {
+  const words = rotator.dataset.rotate.split(',');
+  const h1 = rotator.closest('h1');
+  h1.setAttribute('aria-label', h1.textContent); // leitor de tela ouve só a frase original
+  rotator.classList.add('is-typing');
+  let w = 0, txt = words[0], deleting = true;
+  const tick = () => {
+    if (deleting) {
+      txt = txt.slice(0, -1);
+      if (!txt) { deleting = false; w = (w + 1) % words.length; }
+    } else {
+      txt = words[w].slice(0, txt.length + 1);
+      if (txt === words[w]) deleting = true;
+    }
+    rotator.textContent = txt;
+    setTimeout(tick, deleting && txt === words[w] ? 2200 : deleting ? 45 : 90);
+  };
+  setTimeout(tick, 2500);
+}
